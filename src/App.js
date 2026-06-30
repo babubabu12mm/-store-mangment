@@ -13,6 +13,7 @@ import Login from './components/Login';
 import Register from './components/Register';
 import ForgotPassword from './components/ForgotPassword';
 import { loadMaterials, saveMaterials } from './utils/storage';
+import { Analytics } from '@vercel/analytics/react';
 import './App.css';
 
 const SAMPLE = [
@@ -557,7 +558,8 @@ export default function App() {
         } >
         <
         small > Data stored locally in your browser(localStorage).Central Warehousing Corporation— Updated on: 29 - 01 - 2026 < /small> < /
-    footer > <
+    footer >
+    <Analytics /> <
         /div>
 );
 }
