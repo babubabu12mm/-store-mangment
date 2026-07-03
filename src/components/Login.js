@@ -22,7 +22,7 @@ const Login = ({ onLogin, onSwitchToRegister, onSwitchToForgotPassword }) => {
             { display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '100vh', background: '#f9fafb' } } >
         <
         div style = {
-            { width: '400px', padding: '40px', background: '#fff', borderRadius: '8px', boxShadow: '0 4px 6px rgba(0,0,0,0.1)' } } >
+            { width: '100%', maxWidth: '400px', margin: '0 16px', padding: '40px', background: '#fff', borderRadius: '8px', boxShadow: '0 4px 6px rgba(0,0,0,0.1)', boxSizing: 'border-box' } } >
         <
         h1 style = {
             { textAlign: 'center', marginBottom: '8px' } } > Inventory Management System < /h1> <

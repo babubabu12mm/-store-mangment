@@ -77,6 +77,23 @@ export default function App() {
     const [editingCircular, setEditingCircular] = useState(null);
     const [circularForm, setCircularForm] = useState({ date: '', title: '' });
 
+    const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
+    const [sidebarCollapsed, setSidebarCollapsed] = useState(window.innerWidth < 768);
+
+    useEffect(() => {
+        const handleResize = () => {
+            const mobileCheck = window.innerWidth < 768;
+            setIsMobile(mobileCheck);
+            if (mobileCheck) {
+                setSidebarCollapsed(true);
+            } else {
+                setSidebarCollapsed(false);
+            }
+        };
+        window.addEventListener('resize', handleResize);
+        return () => window.removeEventListener('resize', handleResize);
+    }, []);
+
     useEffect(() => {
         const stored = loadMaterials();
         setMaterials(stored.length ? stored : SAMPLE);
@@ -188,6 +205,8 @@ export default function App() {
             isAdminMode = { isAdminMode }
             view = { view }
             onViewChange = { setView }
+            isMobile = { isMobile }
+            onToggleSidebar = { () => setSidebarCollapsed(!sidebarCollapsed) }
             />
 
             <
@@ -197,15 +216,25 @@ export default function App() {
             <
             Sidebar currentView = { view }
             onViewChange = { setView }
+            collapsed = { sidebarCollapsed }
+            setCollapsed = { setSidebarCollapsed }
+            isMobile = { isMobile }
             />
 
             <
             main style = {
-                { marginLeft: 250, width: 'calc(100% - 250px)', minHeight: '100vh', background: '#f9fafb' }
+                { 
+                    marginLeft: isMobile ? 0 : (sidebarCollapsed ? 60 : 250), 
+                    width: isMobile ? '100%' : (sidebarCollapsed ? 'calc(100% - 60px)' : 'calc(100% - 250px)'), 
+                    minHeight: '100vh', 
+                    background: '#f9fafb',
+                    transition: 'margin-left 0.3s ease, width 0.3s ease'
+                }
             } > {
                 view === 'dashboard' && ( <
                     Dashboard materials = { materials }
                     accountsCirculars = { accountsCirculars }
+                    isMobile = { isMobile }
                     />
                 )
             }

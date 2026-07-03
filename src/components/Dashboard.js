@@ -1,6 +1,6 @@
 import React from 'react';
 
-export default function Dashboard({ materials, accountsCirculars }) {
+export default function Dashboard({ materials, accountsCirculars, isMobile }) {
     // Calculate metrics
     const totalMaterials = materials.length;
     const totalValue = materials.reduce((sum, m) => sum + (m.qty * m.cost), 0);
@@ -24,7 +24,7 @@ export default function Dashboard({ materials, accountsCirculars }) {
             <h2 style={{ marginTop: 0, marginBottom: 24 }}>Dashboard Overview</h2>
 
             {/* Summary Cards */}
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 16, marginBottom: 32 }}>
+            <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(auto-fit, minmax(220px, 1fr))', gap: 16, marginBottom: 32 }}>
                 <SummaryCard 
                     title="Total Vendors" 
                     value={uniqueSuppliers} 
@@ -67,7 +67,7 @@ export default function Dashboard({ materials, accountsCirculars }) {
 
             { /* Charts & Alerts Row */ } <
             div style = {
-                { display: 'grid', gridTemplateColumns: '2fr 1fr', gap: 16, marginBottom: 24 }
+                { display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '2fr 1fr', gap: 16, marginBottom: 24 }
             } > { /* Stock Levels Chart */ } <
             div style = {
                 { background: '#fff', borderRadius: 6, padding: 16, boxShadow: '0 1px 3px rgba(0,0,0,0.05)' }

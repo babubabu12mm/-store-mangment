@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 
-export default function Header({ alertCount, alerts, isAdminMode, view, onViewChange }) {
+export default function Header({ alertCount, alerts, isAdminMode, view, onViewChange, isMobile, onToggleSidebar }) {
 	const [showNotifications, setShowNotifications] = useState(false);
 	const [showProfile, setShowProfile] = useState(false);
 
@@ -14,12 +14,33 @@ export default function Header({ alertCount, alerts, isAdminMode, view, onViewCh
 			justifyContent: 'space-between',
 			alignItems: 'center'
 		}}>
-			<div>
-				<h1 style={{ margin: 0, fontSize: 18, fontWeight: 600 }}>
-					📦 Inventory / Store Management System
-				</h1>
-				<div style={{ color: '#6b7280', fontSize: 12, marginTop: 2 }}>
-					Central Warehousing Corporation — Navratna PSU
+			<div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+				{isMobile && (
+					<button
+						onClick={onToggleSidebar}
+						style={{
+							background: 'none',
+							border: 'none',
+							fontSize: 24,
+							cursor: 'pointer',
+							padding: '4px 8px',
+							display: 'flex',
+							alignItems: 'center',
+							justifyContent: 'center',
+							color: '#0f172a'
+						}}
+						aria-label="Toggle Sidebar"
+					>
+						☰
+					</button>
+				)}
+				<div>
+					<h1 style={{ margin: 0, fontSize: isMobile ? 15 : 18, fontWeight: 600 }}>
+						📦 {isMobile ? 'Store Management' : 'Inventory / Store Management System'}
+					</h1>
+					<div style={{ color: '#6b7280', fontSize: isMobile ? 10 : 12, marginTop: 2 }}>
+						Central Warehousing Corporation — Navratna PSU
+					</div>
 				</div>
 			</div>
 

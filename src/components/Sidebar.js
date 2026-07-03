@@ -1,8 +1,6 @@
-import React, { useState } from 'react';
+import React from 'react';
 
-export default function Sidebar({ currentView, onViewChange }) {
-	const [collapsed, setCollapsed] = useState(false);
-
+export default function Sidebar({ currentView, onViewChange, collapsed, setCollapsed, isMobile }) {
 	const menuItems = [
 		{ id: 'dashboard', label: 'Dashboard', icon: '📊' },
 		{ id: 'vendors', label: 'Vendors', icon: '🏢' },
@@ -16,42 +14,59 @@ export default function Sidebar({ currentView, onViewChange }) {
 	];
 
 	return (
-		<div style={{
-			width: collapsed ? 60 : 250,
-			background: '#0f172a',
-			color: '#fff',
-			height: '100vh',
-			position: 'fixed',
-			left: 0,
-			top: 0,
-			overflowY: 'auto',
-			transition: 'width 0.3s ease',
-			zIndex: 999,
-			paddingTop: 60
-		}}>
-			{/* Collapse Toggle */}
-			<button
-				onClick={() => setCollapsed(!collapsed)}
-				style={{
-					position: 'absolute',
-					top: 16,
-					right: 12,
-					background: 'rgba(255,255,255,0.1)',
-					border: 'none',
-					color: '#fff',
-					width: 32,
-					height: 32,
-					borderRadius: 4,
-					cursor: 'pointer',
-					display: 'flex',
-					alignItems: 'center',
-					justifyContent: 'center',
-					fontSize: 16
-				}}
-				title={collapsed ? 'Expand' : 'Collapse'}
-			>
-				{collapsed ? '→' : '←'}
-			</button>
+		<>
+			{isMobile && !collapsed && (
+				<div 
+					onClick={() => setCollapsed(true)}
+					style={{
+						position: 'fixed',
+						inset: 0,
+						background: 'rgba(0, 0, 0, 0.4)',
+						zIndex: 998,
+						transition: 'opacity 0.3s ease'
+					}}
+				/>
+			)}
+			<div style={{
+				width: collapsed ? (isMobile ? 0 : 60) : 250,
+				background: '#0f172a',
+				color: '#fff',
+				height: '100vh',
+				position: 'fixed',
+				left: 0,
+				top: 0,
+				overflowY: 'auto',
+				overflowX: 'hidden',
+				transition: 'width 0.3s ease',
+				zIndex: 999,
+				paddingTop: 60,
+				boxShadow: isMobile && !collapsed ? '4px 0 12px rgba(0,0,0,0.15)' : 'none'
+			}}>
+				{/* Collapse Toggle */}
+				{!isMobile && (
+					<button
+						onClick={() => setCollapsed(!collapsed)}
+						style={{
+							position: 'absolute',
+							top: 16,
+							right: 12,
+							background: 'rgba(255,255,255,0.1)',
+							border: 'none',
+							color: '#fff',
+							width: 32,
+							height: 32,
+							borderRadius: 4,
+							cursor: 'pointer',
+							display: 'flex',
+							alignItems: 'center',
+							justifyContent: 'center',
+							fontSize: 16
+						}}
+						title={collapsed ? 'Expand' : 'Collapse'}
+					>
+						{collapsed ? '→' : '←'}
+					</button>
+				)}
 
 			{/* Menu Items */}
 			<nav style={{ padding: '12px 8px' }}>
@@ -114,5 +129,6 @@ export default function Sidebar({ currentView, onViewChange }) {
 				</div>
 			)}
 		</div>
+		</>
 	);
 }
